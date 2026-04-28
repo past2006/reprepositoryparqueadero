@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Entrada - Parqueadero</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand">🅿️ Parqueadero</div>
+    <div class="navbar-menu">
+        <span class="badge-rol badge-admin">ADMINISTRADOR</span>
+        <a th:href="@{/admin/entradas}">← Volver</a>
+        <a th:href="@{/logout}" class="btn-logout">Cerrar sesión</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <div class="page-title">➕ Registrar Nueva Entrada</div>
+            <div class="page-subtitle">Complete los datos del vehículo que ingresa al parqueadero</div>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <form th:action="@{/admin/entradas/nueva}" th:object="${entrada}" method="post">
+
+            <div class="form-group">
+                <label for="placa">🔤 Placa del Vehículo *</label>
+                <input type="text" id="placa" th:field="*{placa}" class="form-control"
+                       maxlength="6" placeholder="Ej: ABC123" required
+                       style="text-transform:uppercase;">
+                <div class="form-hint">Máximo 6 caracteres alfanuméricos</div>
+                <div class="field-error" th:if="${#fields.hasErrors('placa')}" th:errors="*{placa}"></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div class="form-group">
+                    <label for="horaEntrada">🕐 Hora de Entrada *</label>
+                    <input type="datetime-local" id="horaEntrada" th:field="*{horaEntrada}"
+                           class="form-control" required
+                           th:value="${#temporals.format(ahora, 'yyyy-MM-dd''T''HH:mm')}">
+                    <div class="field-error" th:if="${#fields.hasErrors('horaEntrada')}" th:errors="*{horaEntrada}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="horaSalida">🕐 Hora de Salida</label>
+                    <input type="datetime-local" id="horaSalida" th:field="*{horaSalida}"
+                           class="form-control" disabled>
+                    <div class="form-hint">Solo editable cuando el vehículo salga</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="ubicacion">📍 Ubicación Asignada *</label>
+                <input type="text" id="ubicacion" th:field="*{ubicacion}" class="form-control"
+                       placeholder="Ej: A-2, B-41, CS-875" required>
+                <div class="form-hint">Formato: Sección-Número (ej: A-2, CS-875)</div>
+                <div class="field-error" th:if="${#fields.hasErrors('ubicacion')}" th:errors="*{ubicacion}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="tipoVehiculo">🚗 Tipo de Vehículo *</label>
+                <select id="tipoVehiculo" th:field="*{tipoVehiculo.id}" class="form-control" required>
+                    <option value="">-- Seleccione el tipo de vehículo --</option>
+                    <option th:each="tipo : ${tipos}"
+                            th:value="${tipo.id}"
+                            th:text="${tipo.nombre}">
+                    </option>
+                </select>
+                <div class="field-error" th:if="${#fields.hasErrors('tipoVehiculo')}" th:errors="*{tipoVehiculo}"></div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">💾 Registrar Entrada</button>
+                <a th:href="@{/admin/entradas}" class="btn btn-secondary">❌ Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    // Auto-uppercase placa
+    document.getElementById('placa').addEventListener('input', function() {
+        this.value = this.value.toUpperCase();
+    });
+    // Set current datetime for horaEntrada
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById('horaEntrada').value = now.toISOString().slice(0,16);
+</script>
+</body>
+</html>

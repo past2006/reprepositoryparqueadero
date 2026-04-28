@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entradas - Cliente</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand">🅿️ Parqueadero</div>
+    <div class="navbar-menu">
+        <span class="badge-rol badge-cliente">CLIENTE</span>
+        <a th:href="@{/logout}" class="btn-logout">Cerrar sesión</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="alert alert-info">👁️ Rol CLIENTE: Solo puede visualizar la información registrada. No puede realizar modificaciones.</div>
+
+    <div class="page-header">
+        <div>
+            <div class="page-title">📋 Registro de Entradas y Salidas</div>
+            <div class="page-subtitle">Consulta de vehículos en el parqueadero (solo lectura)</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Placa</th>
+                        <th>Tipo Vehículo</th>
+                        <th>Ubicación</th>
+                        <th>Hora Entrada</th>
+                        <th>Hora Salida</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="entrada : ${entradas}">
+                        <td th:text="${entrada.id}"></td>
+                        <td><strong th:text="${entrada.placa}"></strong></td>
+                        <td th:text="${entrada.tipoVehiculo?.nombre}"></td>
+                        <td th:text="${entrada.ubicacion}"></td>
+                        <td th:text="${#temporals.format(entrada.horaEntrada, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${entrada.horaSalida != null ? #temporals.format(entrada.horaSalida, 'dd/MM/yyyy HH:mm') : '-'}"></td>
+                        <td>
+                            <span th:if="${entrada.activo}" class="badge badge-activo">🟢 Activo</span>
+                            <span th:unless="${entrada.activo}" class="badge badge-inactivo">🔴 Salió</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(entradas)}">
+                        <td colspan="7" style="text-align:center;padding:2rem;color:#6b7280;">
+                            No hay registros de entradas aún.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

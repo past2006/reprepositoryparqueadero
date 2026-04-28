@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Ubicación - Parqueadero</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand">🅿️ Parqueadero</div>
+    <div class="navbar-menu">
+        <span class="badge-rol badge-acomodador">ACOMODADOR</span>
+        <a th:href="@{/acomodador/entradas}">← Volver</a>
+        <a th:href="@{/logout}" class="btn-logout">Cerrar sesión</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <div>
+            <div class="page-title">📍 Actualizar Ubicación</div>
+            <div class="page-subtitle">Modifique la ubicación del vehículo en el parqueadero</div>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <!-- Info del vehículo -->
+        <div class="alert alert-info" style="margin-bottom:1.5rem;">
+            <div><strong>🚗 Vehículo:</strong> <span th:text="${entrada.placa}"></span></div>
+            <div><strong>🏷️ Tipo:</strong> <span th:text="${entrada.tipoVehiculo?.nombre}"></span></div>
+            <div><strong>📍 Ubicación actual:</strong> <span th:text="${entrada.ubicacion}"></span></div>
+        </div>
+
+        <form th:action="@{'/acomodador/entradas/ubicacion/' + ${entrada.id}}" method="post">
+            <div class="form-group">
+                <label for="ubicacion">📍 Nueva Ubicación *</label>
+                <input type="text" id="ubicacion" name="ubicacion"
+                       th:value="${entrada.ubicacion}"
+                       class="form-control" placeholder="Ej: A-2, B-41, CS-875" required>
+                <div class="form-hint">Formato: Sección-Número (ej: A-2, CS-875)</div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">💾 Actualizar Ubicación</button>
+                <a th:href="@{/acomodador/entradas}" class="btn btn-secondary">❌ Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

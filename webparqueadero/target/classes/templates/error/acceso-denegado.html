@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Denegado - Parqueadero</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand">🅿️ Parqueadero</div>
+    <div class="navbar-menu">
+        <a th:href="@{/dashboard}">🏠 Inicio</a>
+        <a th:href="@{/logout}" class="btn-logout">Cerrar sesión</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="error-page">
+        <div class="error-icon">🚫</div>
+        <div class="error-title">Acceso Denegado</div>
+        <div class="error-desc">
+            No tienes permisos suficientes para acceder a esta sección.<br>
+            Si crees que esto es un error, contacta al administrador del sistema.
+        </div>
+        <div style="display:flex;gap:1rem;">
+            <a th:href="@{/dashboard}" class="btn btn-primary">🏠 Ir al inicio</a>
+            <a th:href="@{/logout}" class="btn btn-secondary">🔒 Cerrar sesión</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
